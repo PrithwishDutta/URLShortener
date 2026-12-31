@@ -27,8 +27,8 @@ Before getting started, make sure you have:
 Clone the repository using Git:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
+git clone https://github.com/PrithwishDutta/URLShortener.git
+cd URLShortener
 ```
 
 Alternatively, download the repository as a ZIP file from GitHub and extract it.
