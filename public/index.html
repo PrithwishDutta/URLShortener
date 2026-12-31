@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snip · URL shortener</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Snip<span>.</span></h1>
+      <p>Short links with click analytics and QR codes.</p>
+    </header>
+
+    <form id="login" class="card" hidden>
+      <label for="password">Password</label>
+      <div class="row">
+        <input id="password" type="password" required autocomplete="current-password">
+        <button>Sign in</button>
+      </div>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+
+    <div id="app" hidden>
+      <form id="create" class="card">
+        <label for="url">Long URL</label>
+        <div class="row">
+          <input id="url" type="url" placeholder="https://example.com/a/very/long/link" required>
+          <button>Shorten</button>
+        </div>
+        <div class="row options">
+          <input id="alias" placeholder="Custom alias (optional)" maxlength="32" aria-label="Custom alias">
+          <input id="expiry" type="number" min="1" max="3650" placeholder="Expires in days (optional)" aria-label="Expires in days">
+        </div>
+        <p class="error" id="create-error" role="alert"></p>
+        <p class="success" id="created" aria-live="polite"></p>
+      </form>
+
+      <section class="card">
+        <h2>Your links</h2>
+        <ul id="links"></ul>
+        <p id="empty" class="muted" hidden>No links yet. Shorten one above.</p>
+      </section>
+
+      <section id="detail" class="card" hidden>
+        <div class="detail-head">
+          <div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-url" class="muted truncate"></p>
+          </div>
+          <select id="range" aria-label="Date range">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+        <p><strong id="total" class="big"></strong> <span class="muted" id="total-label"></span></p>
+        <div id="chart" class="chart" role="img"></div>
+        <div class="axis muted"><span id="from"></span><span id="to"></span></div>
+        <div id="breakdowns" class="grid"></div>
+        <div class="qr">
+          <img id="qr" alt="QR code for this short link" width="180" height="180">
+          <div>
+            <button type="button" id="png">Download PNG</button>
+            <button type="button" id="svg" class="ghost">Download SVG</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
